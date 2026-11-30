@@ -32,7 +32,7 @@ footer{text-align:center;margin:40px 0 0;color:#bdcfc3;font:12px/1.7 system-ui,s
 <main>
 <header>
 <div class="eyebrow">Diciembre · 2026</div>
-<h1><em>Chachendario de Adviento Especial</em></h1>
+<h1><em>Chachiendario de Adviento Especial</em></h1>
 <div class="rule">✧</div>
 </header>
 <section class="grid" id="grid" aria-label="Calendario de Adviento"></section>
@@ -52,30 +52,28 @@ footer{text-align:center;margin:40px 0 0;color:#bdcfc3;font:12px/1.7 system-ui,s
 const CALENDAR_YEAR=2026;
 // image: "img/mi-regalo.jpg"  |  youtube: "https://www.youtube.com/watch?v=VIDEO_ID"
 const gifts=[
-{title:"La llave de la Navidad",description:"Una llave simbólica para entrar en la Navidad y abrir este pequeño calendario. A partir de hoy, cada puerta guarda una sorpresa.",image:"img/llave.jpg",youtube:""},
-{title:"Un copo de nieve",description:"Un copo diminuto, único e irrepetible. La primera pequeña maravilla del invierno.",image:"",youtube:""},
-{title:"Una humilde vela blanca",description:"Una pequeña luz para acompañar una tarde tranquila.",image:"",youtube:""},
-{title:"Villancicos",description:"Una banda sonora para entrar poco a poco en el ambiente navideño. Puedes añadir aquí un vídeo o una lista de YouTube.",image:"",youtube:""},
-{title:"Luces LED decorativas",description:"Unas lucecitas para que cualquier rincón parezca un poquito más navideño.",image:"",youtube:""},
-{title:"Una carta de Papá Noel",description:"Una carta llegada desde el lugar más frío del Polo Norte.",image:"",youtube:""},
-{title:"Muñeco de Turbo Man",description:"¡El héroe navideño definitivo! Un regalo digno de una misión de última hora.",image:"",youtube:""},
-{title:"Una bandeja de turrones y polvorones",description:"Un surtido oficial para entrar en modo sobremesa navideña.",image:"",youtube:""},
-{title:"Un bastón de caramelo",description:"Un clásico dulce y ligeramente torcido.",image:"",youtube:""},
+{title:"La llave de la Navidad",description:"Una llave mágica para abrir este calendario y entrar en la Chachinavidad",image:"img/llave.jpg",youtube:""},
+{title:"Un copo de nieve",description:"Con un peso promedio de 0,02 gramos, cada copo contiene aproximadamente 6×10²⁰ moléculas de agua. La probabilidad de que dos copos compartan la misma disposición molecular, la misma cantidad de moléculas y la misma distribución de impurezas es prácticamente cero. Y como con las personas, eso hace que encontrar uno que te guste mucho sea muy raro y muy especial.",image:"img/coponieve.jpg",youtube:""},
+{title:"Una humilde vela blanca",description:"Nunca subestimes el poder de una humilde vela blanca.",image:"img/vela.jpg",youtube:""},
+{title:"Una canción de Navidad",description:"We are the lucky ones....",image:"",youtube:"https://www.youtube.com/watch?v=E5X3tekTVDo"},
+{title:"Iluminación navideña",description:"Unas lucecitas para que cualquier rincón parezca un poquito más navideño, de todo tipo de tamaños, formas y colores, incluso las que tienen la musiquita esa infernal.",image:"img/luces.jpg",youtube:""},
+{title:"Muñeco de Turbo Man",description:"Porque lo importante no son los muñecos ni los regalos, sino los significados compartidos",image:"img/turboman.jpg",youtube:""},
+{title:"Robert Pattinson",description:"Tenía otra cosa, pero apareció Robert Pattinson en la audición y se llevo el papel del regalo de hoy.",image:"img/Pattinson.jpg",youtube:""},
+{title:"Calcetin Navideño",description:"Está vacío, pero espero que se llene de muchos regalos, chuches, peluches y cosas que te gusten. O puedes llenarlo de objetos simbolicos y especiales",image:"img/calcetin.jpg",youtube:""},
+{title:"Otra canción para aguantar diciembre",description:"Si sobrevivimos a diciembre, sobreviviremos a todo lo que nos pueda echar el año.",image:"",youtube:"https://www.youtube.com/watch?v=rJAdxM9wSpw"},
 {title:"Una campana",description:"Si la haces sonar, puede que alguien acuda a tu llamada. Usa su poder con responsabilidad.",image:"",youtube:""},
 {title:"Una flor blanca",description:"Una flor sencilla para alegrarte el día.",image:"",youtube:""},
-{title:"Calcetines",description:"Para mantener los pies calentitos durante las largas noches de diciembre.",image:"",youtube:""},
+{title:"Dedos cruzados",description:"Voy a mantener los dedos cruzados por ti durante todo el día. Todo el poder, la intención y el foco es hoy para ti. Nada puede salirte mal",image:"img/dedos.jpg",youtube:""},
 {title:"Una taza de chocolate caliente",description:"Chocolate, calorcito y una pausa para disfrutar del invierno.",image:"",youtube:""},
 {title:"Peli con mantita",description:"Un vale para una película y una manta. El plan perfecto no necesita más.",image:"",youtube:""},
 {title:"Origami de árbol de Navidad",description:"Un arbolito de papel, hecho con paciencia y un poco de magia.",image:"",youtube:""},
 {title:"Un muñeco de nieve",description:"Un pequeño compañero de invierno que no se derrite en la pantalla.",image:"",youtube:""},
 {title:"Disfraz de reno",description:"Incluye cuernos, nariz imaginaria y permiso para hacer el reno todo el día.",image:"",youtube:""},
 {title:"Un patinete",description:"Un vehículo para recorrer el mundo, o al menos el pasillo, con estilo.",image:"",youtube:""},
-{title:"Robert Pattinson",description:"Una aparición estelar. El regalo viene con misterio, glamour y una dosis de vampirismo.",image:"",youtube:""},
 {title:"Un abrazo",description:"Un abrazo calentito, enviado con todo el cariño posible.",image:"",youtube:""},
 {title:"Un vale para una sesión especial",description:"Un vale misterioso que podrás canjear por una sesión especial.",image:"",youtube:""},
 {title:"Un adorno para el árbol",description:"Un adorno especial que puedas guardar y volver a colocar cada Navidad.",image:"",youtube:""},
-{title:"Una postal navideña",description:"Una pequeña postal con un saludo navideño hecho especialmente para ti.",image:"",youtube:""},
-{title:"Un vale para elegir un plan",description:"Hoy eliges tú: película, paseo, música o cualquier plan que te apetezca compartir.",image:"",youtube:""},
+{title:"Una canción para navidad",description:"Realmente lo único que puedo regalarte son canciones que voy robando por ahí.",image:"",youtube:"https://www.youtube.com/watch?v=IMUSit6KBfk"},
 {title:"Una carta escrita por mí",description:"Hoy no hay una imagen ni una sorpresa preparada por otra persona. El regalo de Navidad es una carta escrita por mí, para ti. Aquí puedes añadir tu texto cuando quieras.",image:"",youtube:""}
 ];
 const grid=document.getElementById('grid'),modal=document.getElementById('modal');
