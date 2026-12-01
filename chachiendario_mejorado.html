@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18372f">
+  <title>Not Tan Chachi · Calendario de Adviento</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #18372f;
+      --forest-light: #285447;
+      --cream: #fff8e9;
+      --paper: #fffdf6;
+      --red: #963f4b;
+      --gold: #d7b56f;
+      --pink: #e7a5a0;
+      --blue: #a9c8d3;
+      --green: #b7c9a9;
+      --ink: #263d34;
+      --muted: #718077;
+      --shadow: #0c211b;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 12% 18%, #426b55 0, transparent 26%),
+        radial-gradient(ellipse at 88% 72%, #365d50 0, transparent 28%),
+        linear-gradient(145deg, #142f28, var(--forest) 55%, #102820);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .25;
+      background-image: radial-gradient(circle, #f3dfb7 0 1px, transparent 1.7px);
+      background-size: 83px 91px;
+    }
+    body.modal-open { overflow: hidden; }
+
+    main { position: relative; width: min(1080px, 100%); margin: auto; padding: 46px 24px 58px; }
+    header { max-width: 720px; margin: 0 auto 34px; text-align: center; }
+    .eyebrow {
+      color: #e6ca91;
+      font: 700 11px/1.5 system-ui, sans-serif;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 13px 0 12px; font-size: clamp(36px, 6vw, 68px); font-weight: 400; line-height: 1.03; letter-spacing: -.04em; }
+    h1 em { color: #f0cf91; font-style: italic; }
+    .intro { max-width: 520px; margin: 0 auto; color: #dce8df; font: 14px/1.8 system-ui, sans-serif; }
+    .rule { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 25px auto 0; color: var(--gold); }
+    .rule::before, .rule::after { width: 68px; height: 1px; content: ""; background: #d7b56f99; }
+
+    .test-banner {
+      display: none; position: sticky; z-index: 5; top: 10px; width: max-content;
+      max-width: calc(100% - 24px); margin: 0 auto 18px; padding: 9px 15px;
+      border: 1px solid var(--gold); border-radius: 30px; background: var(--paper);
+      color: var(--forest); font: 700 12px/1.4 system-ui, sans-serif;
+    }
+    body.test-mode .test-banner { display: block; }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 15px;
+      max-width: 920px; margin: 40px auto 0;
+    }
+    .door {
+      --door-bg: var(--cream);
+      position: relative; display: flex; min-width: 0; aspect-ratio: 1 / 1.12;
+      flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      overflow: hidden; padding: 12px 8px; border: 1px solid #e6ca91;
+      border-radius: 9px 9px 5px 5px; background: var(--door-bg); color: var(--forest);
+      box-shadow: 0 7px 0 var(--shadow), 0 12px 22px #071a1433;
+      cursor: pointer; isolation: isolate; transition: transform .22s, box-shadow .22s, filter .22s;
+    }
+    .door::before {
+      position: absolute; z-index: -1; inset: 7px; border: 1px solid #c9b88f;
+      border-radius: 5px 5px 2px 2px; content: ""; pointer-events: none;
+    }
+    .door::after {
+      position: absolute; z-index: -1; right: 12px; bottom: 12px; width: 7px; height: 7px;
+      border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px #d7b56f33; content: "";
+    }
+    .door:nth-child(5n + 2) { --door-bg: #f3e5d2; }
+    .door:nth-child(5n + 3) { --door-bg: #e8eee1; }
+    .door:nth-child(5n + 4) { --door-bg: #f0dedb; border-color: #d5a39d; }
+    .door:nth-child(5n) { --door-bg: #e2edf0; border-color: #a9c8d3; }
+    .door:hover:not(:disabled) { transform: translateY(-5px) rotate(-.5deg); box-shadow: 0 11px 0 var(--shadow), 0 17px 25px #071a1444; }
+    .door:focus-visible { outline: 3px solid #f4d58f; outline-offset: 4px; }
+    .door:disabled { cursor: not-allowed; filter: saturate(.68); }
+    .num { color: var(--red); font: italic 38px/1 Georgia, serif; }
+    .closed-mark { color: #b5965d; font-size: 17px; letter-spacing: .15em; }
+    .door-name {
+      max-width: 100%; color: #68766d; font: 11px/1.35 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    .door.opened { padding: 0; border-color: #d8c28e; background: #e9e6d9; }
+    .door.opened::before { inset: 5px; border-color: #b6ad91; }
+    .door.opened::after { display: none; }
+    .door.opened .num, .door.opened .closed-mark, .door.opened .door-name { display: none; }
+    .door-preview { position: absolute; inset: 6px; overflow: hidden; border-radius: 4px; background: #d8e1d5; }
+    .door-preview img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .35s; }
+    .door:hover .door-preview img { transform: scale(1.07); }
+    .door-preview::after { position: absolute; inset: 45% 0 0; content: ""; background: linear-gradient(transparent, #102820aa); }
+    .preview-number { position: absolute; z-index: 1; right: 10px; bottom: 7px; color: white; font: 700 12px system-ui, sans-serif; text-shadow: 0 1px 4px #0008; }
+    .door-ajar {
+      position: absolute; inset: 6px; display: grid; place-items: center; overflow: hidden;
+      border-radius: 4px; background: linear-gradient(135deg, #e8e2ce, #d7e2d4);
+    }
+    .door-ajar::before {
+      position: absolute; inset: 0 0 0 18%; content: ""; transform: perspective(260px) rotateY(-23deg);
+      transform-origin: left center; border: 1px solid #b5a47d; border-radius: 3px;
+      background: linear-gradient(135deg, #f8eed8, #d9c9a6); box-shadow: 5px 4px 12px #243a3240;
+    }
+    .door-ajar span { z-index: 1; color: var(--red); font-size: 26px; }
+    footer { margin-top: 42px; color: #c8d8ce; text-align: center; font: 12px/1.7 system-ui, sans-serif; }
+    footer span { display: block; margin-bottom: 6px; color: var(--gold); font-size: 20px; }
+
+    .modal {
+      position: fixed; z-index: 20; inset: 0; display: none; align-items: center; justify-content: center;
+      overflow-y: auto; padding: 22px; background: #071a15df; backdrop-filter: blur(7px);
+    }
+    .modal.show { display: flex; }
+    .modal-card {
+      position: relative; width: min(590px, 100%); max-height: 92vh; overflow-y: auto;
+      padding: 37px clamp(20px, 5vw, 42px) 30px; border: 1px solid #d5b875;
+      border-radius: 15px; background:
+        radial-gradient(circle at 100% 0, #e9d8bd88, transparent 30%),
+        radial-gradient(circle at 0 100%, #d9e5d388, transparent 32%), var(--paper);
+      color: var(--ink); text-align: center; box-shadow: 0 25px 90px #0008;
+      animation: appear .25s ease-out;
+    }
+    .modal-card::before { position: absolute; inset: 9px; border: 1px solid #d9cba9; border-radius: 9px; content: ""; pointer-events: none; }
+    .close {
+      position: absolute; z-index: 2; top: 13px; right: 15px; display: grid; width: 36px; height: 36px;
+      place-items: center; border: 1px solid #d8cdb5; border-radius: 50%; background: #fffdf0;
+      color: var(--forest); font: 25px/1 system-ui, sans-serif; cursor: pointer;
+    }
+    .close:hover { background: #f2e4d1; }
+    .modal-kicker { color: #997744; font: 700 10px/1.5 system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+    .modal-title { margin: 13px 0 14px; font-size: clamp(27px, 5vw, 39px); font-weight: 400; line-height: 1.12; }
+    .modal-desc { margin: 0; color: #59685e; font: 14px/1.85 system-ui, sans-serif; white-space: pre-line; }
+    .media-slot { display: none; max-width: 100%; margin: 21px auto 0; }
+    .media-slot img { display: block; max-width: 100%; max-height: 350px; margin: auto; border-radius: 7px; object-fit: contain; }
+    .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #172a24; }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .media-note { margin-top: 9px; color: var(--muted); font: 12px/1.6 system-ui, sans-serif; }
+    .modal-bottom { margin-top: 25px; color: #b18e51; font-size: 17px; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+    @media (max-width: 680px) {
+      main { padding: 34px 16px 45px; }
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin-top: 30px; }
+      .door { aspect-ratio: 1 / 1.16; padding: 9px 5px; }
+      .num { font-size: 31px; }
+    }
+    @media (max-width: 390px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .num { font-size: 28px; }
+      .modal { padding: 12px; }
+      .modal-card { padding: 34px 20px 25px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="test-banner">Modo de prueba · Todos los regalos están desbloqueados</div>
+  <main>
+    <header>
+      <div class="eyebrow">Diciembre · 2026</div>
+      <h1><em>Chachiendario de Adviento Especial</em></h1>
+      <p class="intro">Ve abriendo cada ventanita y descubre la pequeña sorpresa que esconde.</p>
+      <div class="rule" aria-hidden="true">✧</div>
+    </header>
+    <section class="grid" id="grid" aria-label="Calendario de Adviento"></section>
+    <footer><span aria-hidden="true">✧</span>Un pequeño regalo para cada día de diciembre.</footer>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <div class="modal-card">
+      <button class="close" id="close" type="button" aria-label="Cerrar">×</button>
+      <div class="modal-kicker">Una sorpresa para ti</div>
+      <div class="media-slot" id="imageSlot"><img id="giftImage" alt=""></div>
+      <div class="media-slot" id="videoSlot">
+        <div class="video-frame"><iframe id="giftVideo" title="Vídeo de YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      </div>
+      <div class="media-note" id="mediaNote"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-bottom" aria-hidden="true">✧</div>
+    </div>
+  </div>
+
+  <script>
+    const CALENDAR_YEAR = 2026;
+    const gifts = [
+      { title: "La llave de la Navidad", description: "Una llave mágica para abrir este calendario y entrar en la Chachinavidad.", image: "img/llave.jpg" },
+      { title: "Un copo de nieve", description: "Con un peso promedio de 0,02 gramos, cada copo contiene aproximadamente 6×10²⁰ moléculas de agua. La probabilidad de que dos copos compartan la misma disposición molecular, la misma cantidad de moléculas y la misma distribución de impurezas es prácticamente cero. Y, como con las personas, eso hace que encontrar uno que te guste mucho sea muy raro y muy especial.", image: "img/coponieve.jpg" },
+      { title: "Un petirrojo", description: "El pájaro de la Navidad.", image: "img/robin.jpg" },
+      { title: "Una humilde vela blanca", description: "Nunca subestimes el poder de una humilde vela blanca.", image: "img/vela.jpg" },
+      { title: "Una canción de Navidad", description: "We are the lucky ones...", youtube: "https://www.youtube.com/watch?v=E5X3tekTVDo" },
+      { title: "Iluminación navideña", description: "Unas lucecitas para que cualquier rincón parezca un poquito más navideño, de todos los tamaños, formas y colores, incluso las que tienen la musiquita esa infernal.", image: "img/luces.jpg" },
+      { title: "Muñeco de Turbo Man", description: "Porque lo importante no son los muñecos ni los regalos, sino los significados compartidos.", image: "img/turboman.jpg" },
+      { title: "Robert Pattinson", description: "Tenía otra cosa, pero apareció Robert Pattinson en la audición y se llevó el papel del regalo de hoy.", image: "img/Pattinson.jpg" },
+      { title: "Calcetín navideño", description: "Está vacío, pero espero que se llene de muchos regalos, chuches, peluches y cosas que te gusten. O puedes llenarlo de objetos simbólicos y especiales.", image: "img/calcetin.jpg" },
+      { title: "Otra canción para aguantar diciembre", description: "Si sobrevivimos a diciembre, sobreviviremos a todo lo que nos pueda echar el año.", youtube: "https://www.youtube.com/watch?v=rJAdxM9wSpw" },
+      { title: "Una campana", description: "Si la haces sonar, puede que alguien acuda a tu llamada. Usa su poder con responsabilidad.", image: "img/campana.jpg" },
+      { title: "Una flor blanca", description: "Una extraña flor que, según se rumorea, otorga un deseo a quien la encuentre.", image: "img/moonflower.jpg" },
+      { title: "Dedos cruzados", description: "Voy a mantener los dedos cruzados por ti durante todo el día. Todo el poder, la intención y el foco son hoy para ti. Nada puede salirte mal.", image: "img/dedos.jpg" },
+      { title: "Carta de Papá Noel", description: "Una carta.", image: "" },
+      { title: "Peli con mantita", description: "Ponte cómoda, abrígate con una mantita y pilla algunas chuches o algo.", youtube: "https://www.youtube.com/watch?v=HSRe_oA0UHY" },
+      { title: "Otra vez Robert Pattinson", description: "Volvió. No se conformó con interpretar un solo regalo, quiere más. Pero seguro que ahora sí que ya no volverá... No sería capaz de hacer el mismo chiste una tercera vez, ¿verdad?", image: "img/Pattinson2.jpg" },
+      { title: "Un muñeco de nieve", description: "¿Sabes qué le pregunta un muñeco de nieve a otro? Huele a zanahorias. 🤡🤡", image: "img/muneconieve.jpg" },
+      { title: "Kigurumi de reno", description: "Sin luces, ni katanas, ni cosas locas. Solo para que estés calentita y cómoda.", image: "img/pijamareno.jpg" },
+      { title: "Un patinete", description: "Para que sigas haciendo carreras contra ti misma o para llevar a alguien superrápido a otro sitio mientras le dices: Hold on tight, spidermonkey.", image: "img/patinete.jpg" },
+      { title: "Un abrazo", description: "Un abrazo calentito, enviado con todo el cariño posible." },
+      { title: "Un vale para una sesión especial de la comentadita del club de la gente chachi", description: "No caduca y lo puedes usar cuando tú quieras." },
+      { title: "San Roberto Hijo de Patti", description: "Volvió, pero esta vez ha trascendido y se ha convertido en un amuleto para que nunca te falte trabajo y encuentres algo donde seas más feliz y te valoren bien.", image: "img/sanPattinson.jpg" },
+      { title: "Una canción para Navidad", description: "Realmente, lo único que puedo regalarte son canciones que voy robando por ahí.", youtube: "https://www.youtube.com/watch?v=IMUSit6KBfk" },
+      { title: "Una carta escrita por mí", description: "Hoy no hay una imagen ni una sorpresa preparada por otra persona. El regalo de Navidad es una carta escrita por mí, para ti. Aquí puedes añadir tu texto cuando quieras." }
+    ];
+
+    const grid = document.getElementById("grid");
+    const modal = document.getElementById("modal");
+    const closeButton = document.getElementById("close");
+    const testMode = new URLSearchParams(location.search).get("test") === "1";
+    const openedKey = `notTanChachi-${CALENDAR_YEAR}-${testMode ? "test-" : ""}opened`;
+    let opened = [];
+    let lastFocusedElement = null;
+
+    if (testMode) document.body.classList.add("test-mode");
+    try {
+      const saved = JSON.parse(localStorage.getItem(openedKey) || "[]");
+      if (Array.isArray(saved)) opened = saved.filter(day => Number.isInteger(day) && day >= 1 && day <= gifts.length);
+    } catch { opened = []; }
+
+    function todayNumber() {
+      if (testMode) return gifts.length;
+      const now = new Date();
+      return now.getFullYear() === CALENDAR_YEAR && now.getMonth() === 11 ? now.getDate() : 0;
+    }
+
+    function youtubeId(url) {
+      if (!url) return "";
+      try {
+        const parsed = new URL(url);
+        if (parsed.hostname === "youtu.be" || parsed.hostname.endsWith(".youtu.be")) return parsed.pathname.slice(1).split("/")[0];
+        if (parsed.hostname.includes("youtube.com")) return parsed.searchParams.get("v") || parsed.pathname.split("/").filter(Boolean).pop();
+      } catch { return ""; }
+      return "";
+    }
+
+    function youtubeEmbed(url) {
+      const id = youtubeId(url);
+      return id ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}` : "";
+    }
+
+    function youtubeThumbnail(url) {
+      const id = youtubeId(url);
+      return id ? `https://img.youtube.com/vi/${encodeURIComponent(id)}/hqdefault.jpg` : "";
+    }
+
+    function saveOpened() {
+      try { localStorage.setItem(openedKey, JSON.stringify(opened)); } catch { /* El calendario sigue funcionando sin almacenamiento local. */ }
+    }
+
+    function updateDoor(button, day, gift) {
+      button.classList.add("opened");
+      button.replaceChildren();
+      const previewSource = gift.image || youtubeThumbnail(gift.youtube);
+      if (previewSource) {
+        const preview = document.createElement("div");
+        preview.className = "door-preview";
+        const image = document.createElement("img");
+        image.src = previewSource;
+        image.alt = `Vista previa del regalo ${day}: ${gift.title}`;
+        image.loading = "lazy";
+        image.onerror = () => {
+          preview.replaceWith(createAjarPreview());
+        };
+        preview.append(image);
+        const number = document.createElement("span");
+        number.className = "preview-number";
+        number.textContent = day;
+        preview.append(number);
+        button.append(preview);
+      } else {
+        button.append(createAjarPreview());
+      }
+      button.setAttribute("aria-label", `Día ${day}, abierto: ${gift.title}`);
+    }
+
+    function createAjarPreview() {
+      const ajar = document.createElement("div");
+      ajar.className = "door-ajar";
+      const sparkle = document.createElement("span");
+      sparkle.textContent = "✧";
+      ajar.append(sparkle);
+      return ajar;
+    }
+
+    function openGift(day) {
+      const gift = gifts[day - 1];
+      if (!gift) return;
+      lastFocusedElement = document.activeElement;
+      document.getElementById("modalTitle").textContent = gift.title;
+      document.getElementById("modalDesc").textContent = gift.description;
+
+      const imageSlot = document.getElementById("imageSlot");
+      const image = document.getElementById("giftImage");
+      const videoSlot = document.getElementById("videoSlot");
+      const video = document.getElementById("giftVideo");
+      const note = document.getElementById("mediaNote");
+      imageSlot.style.display = "none";
+      videoSlot.style.display = "none";
+      note.textContent = "";
+      image.removeAttribute("src");
+      image.alt = "";
+      video.src = "";
+
+      if (gift.image) {
+        image.src = gift.image;
+        image.alt = gift.title;
+        image.onerror = () => { imageSlot.style.display = "none"; note.textContent = "No se ha podido cargar la imagen."; };
+        imageSlot.style.display = "block";
+      }
+      const embed = youtubeEmbed(gift.youtube);
+      if (embed) {
+        video.src = embed;
+        videoSlot.style.display = "block";
+      } else if (gift.youtube) {
+        note.textContent = "No he podido reconocer el enlace. Usa un enlace normal de YouTube o youtu.be.";
+      }
+
+      modal.classList.add("show");
+      document.body.classList.add("modal-open");
+      closeButton.focus();
+    }
+
+    function closeModal() {
+      if (!modal.classList.contains("show")) return;
+      modal.classList.remove("show");
+      document.body.classList.remove("modal-open");
+      document.getElementById("giftVideo").src = "";
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    gifts.forEach((gift, index) => {
+      const day = index + 1;
+      const button = document.createElement("button");
+      const unlocked = testMode || day <= todayNumber();
+      button.type = "button";
+      button.className = "door";
+      button.disabled = !unlocked;
+      button.setAttribute("aria-label", unlocked ? `Día ${day}: ${gift.title}` : `Día ${day}: todavía cerrado`);
+
+      if (opened.includes(day)) {
+        updateDoor(button, day, gift);
+      } else {
+        const number = document.createElement("span");
+        number.className = "num";
+        number.textContent = day;
+        const mark = document.createElement("span");
+        mark.className = "closed-mark";
+        mark.textContent = "✧";
+        const name = document.createElement("span");
+        name.className = "door-name";
+        name.textContent = unlocked ? gift.title : "";
+        button.append(number, mark, name);
+      }
+
+      button.addEventListener("click", () => {
+        if (!unlocked) return;
+        if (!opened.includes(day)) {
+          opened.push(day);
+          opened.sort((a, b) => a - b);
+          saveOpened();
+          updateDoor(button, day, gift);
+        }
+        openGift(day);
+      });
+      grid.append(button);
+    });
+
+    closeButton.addEventListener("click", closeModal);
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeModal();
+      if (event.key === "Tab" && modal.classList.contains("show")) {
+        const focusable = modal.querySelectorAll("button:not(:disabled), iframe");
+        if (focusable.length === 1) { event.preventDefault(); closeButton.focus(); }
+      }
+    });
+  </script>
+</body>
+</html>
